@@ -1,5 +1,5 @@
 -- =========================================================
--- NATSUKI HUB - COMPLETO (LINHA MELHORADA + FOV CORRIGIDO)
+-- NATSUKI HUB - COMPLETO (ESP CENTRALIZADO NO PEITO)
 -- =========================================================
 
 local Players = game:GetService("Players")
@@ -398,7 +398,7 @@ local function CriarCartao(parent, titulo, desc, posY, estado, callback)
     end)
 end
 
--- Página Aimbot (sem Hitbox)
+-- Página Aimbot
 CriarCartao(Paginas.Aimbot, "Aimbot", "Toggles the Aimbot", 44, Config.Aimbot, function(v) Config.Aimbot = v end)
 CriarCartao(Paginas.Aimbot, "One-Press Mode", "Uses One-Press instead of Holding", 100, Config.OnePress, function(v) Config.OnePress = v end)
 CriarCartao(Paginas.Aimbot, "FOV Ativo", "Mostra o círculo do FOV", 156, Config.FovAtivo, function(v)
@@ -773,7 +773,7 @@ end
 MostrarPagina("Aimbot")
 
 -- =========================================================
--- ESP + AIMBOT (LINHA MELHORADA)
+-- ESP + AIMBOT (CENTRALIZADO NO PEITO)
 -- =========================================================
 local ESPFolder = Instance.new("Folder", SG)
 local ESPData = {}
@@ -909,22 +909,22 @@ RunService.RenderStepped:Connect(function()
         local char = j.Character
         if Config.ESP and char then
             local h = char:FindFirstChildOfClass("Humanoid")
-            if h and h.Health > 0 then
-                local cf, tamanho = char:GetBoundingBox()
-                local centro3D = cf.Position
-                local meiaAltura = tamanho.Y / 2
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            local cabeca = char:FindFirstChild("Head")
 
-                local posTopo = centro3D + Vector3.new(0, meiaAltura, 0)
-                local posBase = centro3D - Vector3.new(0, meiaAltura, 0)
+            if h and hrp and cabeca and h.Health > 0 then
+                local posTopo = cabeca.Position + Vector3.new(0, 0.4, 0)
+                local posBase = hrp.Position - Vector3.new(0, 1.2, 0)
+                local posCentro = hrp.Position
 
                 local telaTopo, naTopo = Cam:WorldToViewportPoint(posTopo)
                 local telaBase, naBase = Cam:WorldToViewportPoint(posBase)
-                local telaCentro, naCentro = Cam:WorldToViewportPoint(centro3D)
+                local telaCentro, naCentro = Cam:WorldToViewportPoint(posCentro)
 
                 if naTopo and naBase and naCentro then
                     local altura = math.abs(telaBase.Y - telaTopo.Y)
-                    altura = math.clamp(altura, 50, 450)
-                    local largura = math.clamp(altura * 0.55, 25, 250)
+                    altura = math.clamp(altura, 45, 400)
+                    local largura = math.clamp(altura * 0.75, 30, 300)
 
                     d.Box.Visible = Config.ESP_Box or Config.ESP_Dist or Config.ESP_Name
                     d.Box.Size = UDim2.new(0, largura, 0, altura)
@@ -937,7 +937,7 @@ RunService.RenderStepped:Connect(function()
                     d.Health.Size = UDim2.new(1, 0, pct, 0)
                     d.Health.BackgroundColor3 = Cores[iE].Cor
 
-                    local distStuds = math.floor((centro3D - Cam.CFrame.Position).Magnitude)
+                    local distStuds = math.floor((hrp.Position - Cam.CFrame.Position).Magnitude)
                     d.Dist.Visible = Config.ESP_Dist
                     d.Dist.Text = distStuds .. " studs"
 
@@ -946,10 +946,8 @@ RunService.RenderStepped:Connect(function()
                     if Config.ESP_Linhas then
                         local inicioX = Cam.ViewportSize.X / 2
                         local inicioY = 0
-
                         local fimX = telaCentro.X
                         local fimY = telaCentro.Y
-
                         local dx = fimX - inicioX
                         local dy = fimY - inicioY
                         local comprimento = math.sqrt(dx * dx + dy * dy)
