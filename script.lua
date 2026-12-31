@@ -1,5 +1,5 @@
 -- =========================================================
--- NATSUKI HUB - COMPLETO (ESP CENTRALIZADO NO PEITO)
+-- NATSUKI HUB - COMPLETO (ESP NO PEITO CORRIGIDO)
 -- =========================================================
 
 local Players = game:GetService("Players")
@@ -913,9 +913,10 @@ RunService.RenderStepped:Connect(function()
             local cabeca = char:FindFirstChild("Head")
 
             if h and hrp and cabeca and h.Health > 0 then
+                -- Topo: cabeça | Base: cintura (HRP) - só 0.5 abaixo
                 local posTopo = cabeca.Position + Vector3.new(0, 0.4, 0)
-                local posBase = hrp.Position - Vector3.new(0, 1.2, 0)
-                local posCentro = hrp.Position
+                local posBase = hrp.Position - Vector3.new(0, 0.5, 0)
+                local posCentro = (posTopo + posBase) / 2
 
                 local telaTopo, naTopo = Cam:WorldToViewportPoint(posTopo)
                 local telaBase, naBase = Cam:WorldToViewportPoint(posBase)
